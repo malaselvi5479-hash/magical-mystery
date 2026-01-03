@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Magical Mystery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(to right,#667eea,#764ba2);
+}
+.container{
+    width:90%;
+    margin:30px auto;
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.header h1{
+    margin:0;
+    color:#764ba2;
+}
+.header p{
+    margin-top:5px;
+    color:#555;
+}
+.header img{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    border:5px solid #764ba2;
+    object-fit:cover;
+}
+
+/* MAIN */
+.main{
+    display:flex;
+    margin-top:40px;
+}
+
+/* LEFT MENU */
+.menu{
+    width:30%;
+}
+.menu-box{
+    background:linear-gradient(to right,#1d2671,#c33764);
+    color:white;
+    padding:18px;
+    margin-bottom:15px;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+.menu-box:hover{
+    transform:scale(1.05);
+}
+
+/* RIGHT CONTENT */
+.content{
+    width:70%;
+    padding-left:30px;
+}
+.section{
+    display:none;
+    background:#f9f9f9;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    animation:fade 0.4s;
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{color:#764ba2;margin-top:0;}
+table td{padding:8px;font-size:16px;}
+.label{font-weight:600;width:40%;}
+ul{padding-left:20px;}
+li{margin-bottom:8px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <h1>Magical Mystery</h1>
+        <p>Welcome to my website</p>
+    </div>
+    <img src="photo.jpg">
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- LEFT -->
+<div class="menu">
+    <div class="menu-box" onclick="showSection('personal')">Personal Details</div>
+    <div class="menu-box" onclick="showSection('education')">Educational Qualification</div>
+    <div class="menu-box" onclick="showSection('skills')">Skills</div>
+    <div class="menu-box" onclick="showSection('interest')">Area of Interest</div>
+</div>
+
+<!-- RIGHT -->
+<div class="content">
+
+<!-- PERSONAL -->
+<div id="personal" class="section">
+<h2>Personal Details</h2>
+<table>
+<tr><td class="label">Name</td><td>: Senduselvi K</td></tr>
+<tr><td class="label">Father Name</td><td>: Kannan</td></tr>
+<tr><td class="label">Mother Name</td><td>: Mala</td></tr>
+<tr><td class="label">Email</td><td>: malaselvi5479@gmail.com</td></tr>
+<tr><td class="label">Phone</td><td>: 9489334307</td></tr>
+</table>
+</div>
+
+<!-- EDUCATION -->
+<div id="education" class="section">
+<h2>Educational Qualification</h2>
+<table>
+<tr><td class="label">10th</td><td>: 85% – Everest Mariappa Nadar Higher Secondary School</td></tr>
+<tr><td class="label">12th</td><td>: 88% – Everest Mariappa Nadar Higher Secondary School</td></tr>
+<tr><td class="label">College</td><td>:9.1% - G.Venkataswamy Naidu College</td></tr>
+<tr><td class="label">Current Semester</td><td>: 3</td></tr>
+</table>
+</div>
+
+<!-- SKILLS -->
+<div id="skills" class="section">
+<h2>Skills</h2>
+<ul>
+<li>Python</li>
+<li>C++</li>
+<li>HTML</li>
+<li>Java</li>
+</ul>
+</div>
+
+<!-- INTEREST -->
+<div id="interest" class="section">
+<h2>Area of Interest</h2>
+<ul>
+<li>Watching web serires</li>
+<li>Programming</li>
+<li>Drawing</li>
+<li>Music</li>
+</ul>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+function showSection(id){
+    document.querySelectorAll('.section').forEach(s=>s.style.display="none");
+    document.getElementById(id).style.display="block";
+}
+showSection('personal'); // default
+</script>
+
+</body>
+</html>
